@@ -12,10 +12,11 @@ type ProductCardProps = {
   title: string;
   href?: string;
   iconSrc: string;
+  newTab?: boolean;
 };
 
-function ProductCard({ index, title, href, iconSrc }: ProductCardProps) {
-  const isExternal = href?.startsWith("http");
+function ProductCard({ index, title, href, iconSrc, newTab }: ProductCardProps) {
+  const isExternal = newTab || href?.startsWith("http");
   const Inner = (
     <Card
       className={cn(
@@ -61,7 +62,7 @@ const Products = () => {
     <section className="py-16 sm:py-24">
       <WidthConstraint className="space-y-4">
         <h2 className="font-heading text-3xl">Explore the Oar Ecosystem</h2>
-        <div className="grid gap-0 border border-foreground/20 md:grid-cols-3">
+        <div className="grid gap-0 border border-foreground/20 md:grid-cols-2 lg:grid-cols-4">
           <ProductCard
             index="01"
             title="Oar Directory"
@@ -76,6 +77,13 @@ const Products = () => {
           />
           <ProductCard
             index="03"
+            title="Oar Pay"
+            href={ROUTES.pay}
+            iconSrc="/assets/illustrations/oarpay.svg"
+            newTab
+          />
+          <ProductCard
+            index="04"
             title="Reserve Dashboard"
             href={ROUTES.reserve}
             iconSrc="/assets/icons/reserve.svg"

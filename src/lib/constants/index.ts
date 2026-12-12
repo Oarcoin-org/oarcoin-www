@@ -44,6 +44,7 @@ export const ROUTES = {
   faucet: "/faucet",
   directory: "/directory",
   reserve: "/reserve",
+  pay: "/pay",
   terms: "/terms",
   privacy: "/privacy",
 } as const;
@@ -73,6 +74,7 @@ export const NAV: HeaderNavSection[] = [
       { label: "OAR Faucet", href: ROUTES.faucet },
       { label: "Oar Directory", href: ROUTES.directory },
       { label: "OAR Reserve Dashboard", href: ROUTES.reserve },
+      { label: "Oar Pay", href: ROUTES.pay, newTab: true },
     ],
   },
   {
@@ -104,6 +106,7 @@ export const FOOTER_LINKS: FooterLinkSection[] = [
       { label: "Faucet", href: ROUTES.faucet },
       { label: "Rafla", externalHref: "https://rafla.xyz" },
       { label: "Oar Reserve Dashboard", href: ROUTES.reserve },
+      { label: "Oar Pay", href: ROUTES.pay, newTab: true },
     ],
   },
   {
